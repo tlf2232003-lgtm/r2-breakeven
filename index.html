@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>R2BreakEven — Offline Cloudflare R2 &amp; Cache Reserve 2027 Price-Change CSV Modeler</title>
+  <meta name="description" content="Cloudflare R2 Standard and standalone Cache Reserve storage rise from $0.015 to $0.0185/GB-mo (Jan 1 for new pay-as-you-go, after Mar 15 for existing). Parse usage CSVs 100% offline and model break-even vs. editable alternatives.">
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/r2-breakeven/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/r2-breakeven/">
+  <meta property="og:title" content="R2BreakEven — Offline Cloudflare R2 &amp; Cache Reserve 2027 Price-Change CSV Modeler">
+  <meta property="og:description" content="Cloudflare R2 Standard and standalone Cache Reserve storage rise from $0.015 to $0.0185/GB-mo (Jan 1 for new pay-as-you-go, after Mar 15 for existing). Parse usage CSVs 100% offline and model break-even vs. editable alternatives.">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/r2-breakeven/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="R2BreakEven — Offline Cloudflare R2 &amp; Cache Reserve 2027 Price-Change CSV Modeler">
+  <meta name="twitter:description" content="Cloudflare R2 Standard and standalone Cache Reserve storage rise from $0.015 to $0.0185/GB-mo (Jan 1 for new pay-as-you-go, after Mar 15 for existing). Parse usage CSVs 100% offline and model break-even vs. editable alternatives.">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/r2-breakeven/assets/og-image.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "R2BreakEven \u2014 Offline Cloudflare R2 & Cache Reserve Pricing Break-Even Calculator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web (100% Offline Static HTML)", "url": "https://tlf2232003-lgtm.github.io/r2-breakeven/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "100% offline Cloudflare R2 Standard ($0.015 to $0.0185/GB-month) and Cache Reserve cost impact calculator with Jan 1 vs Mar 15, 2027 timeline modeling, offline usage CSV parsing, and editable competitor rates."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does Cloudflare R2 Standard move from $0.015 to $0.0185 per GB-month?", "acceptedAnswer": {"@type": "Answer", "text": "Per Cloudflare's official changelog, the +23.3% storage update ($0.015 to $0.0185/GB-month) takes effect Jan 1, 2027 for new or resubscribing pay-as-you-go accounts, while existing PAYG accounts subscribed before Jan 1, 2027 keep the $0.015 rate until Mar 15, 2027. Contract customers keep contracted rates until renewal."}}, {"@type": "Question", "name": "What stays unchanged in the R2 and Cache Reserve pricing updates?", "acceptedAnswer": {"@type": "Answer", "text": "R2 egress remains $0, and R2 Infrequent Access plus Class A/B operation fees are unchanged. Standalone Cache Reserve storage follows the same $0.015 to $0.0185/GB-month schedule while reads ($0.36/M), writes ($4.50/M), and Smart Shield Advanced remain unaffected."}}, {"@type": "Question", "name": "How is R2BreakEven different from existing online object storage calculators?", "acceptedAnswer": {"@type": "Answer", "text": "Online tools like Cloudflare's own R2 calculator, wati.dev, and Cost Nimbus are helpful for quick lookups. R2BreakEven runs 100% offline (CSP connect-src 'none') to parse multi-bucket usage CSVs locally, split Jan 1 vs Mar 15 2027 billing timelines, include standalone Cache Reserve, and let you edit every competitor's storage and egress rate."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-badge">R2BE</span>
+        <span>Cloudflare R2 &amp; Cache Reserve Break-Even Calculator</span>
+      </div>
+      <div class="pill-row">
+        <span class="pill good">100% Offline · connect-src 'none'</span>
+        <span class="pill">Editable Competitor Rates</span>
+        <span id="proStatusBadge" class="pill warn">FREE MODE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Model Cloudflare R2 &amp; Cache Reserve 2027 Storage Pricing Offline</h1>
+      <p class="lead">
+        R2 Standard &amp; standalone Cache Reserve storage move from <strong>$0.015 to $0.0185/GB-mo</strong> (+23.3%; egress &amp; ops unchanged; Smart Shield Advanced unaffected) — <strong>Jan 1, 2027</strong> for new PAYG, after <strong>Mar 15</strong> for existing PAYG (contract rates unchanged until renewal). Unlike hosted calculators (Cloudflare's R2 calculator, wati.dev, Cost Nimbus), R2BreakEven parses usage CSVs <strong>100% offline</strong> to model exact 2027 spend and egress break-even against editable provider rates.
+      </p>
+
+      <div class="fact-strip">
+        <div class="fact-card">
+          <div class="label">R2 Standard &amp; Cache Reserve</div>
+          <div class="value">$0.015 → $0.0185 / GB</div>
+          <div class="note">~+23.3% storage update; R2 egress stays $0, IA &amp; Class A/B ops unchanged.</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">New / Resubscribing PAYG</div>
+          <div class="value">Jan 1, 2027</div>
+          <div class="note">New rate applies immediately on Jan 1, 2027.</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Existing PAYG Grace Window</div>
+          <div class="value">Until Mar 15, 2027</div>
+          <div class="note">Subscribed before Jan 1, 2027? Keep $0.015/GB-mo through Mar 15, 2027.</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Cache Reserve Ops &amp; Shield</div>
+          <div class="value">Unchanged</div>
+          <div class="note">Reads $0.36/M, writes $4.50/M unchanged; Smart Shield Advanced unaffected.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="calculator">
+      <h2>1. Workload, Account Cohort &amp; Cache Reserve Inputs</h2>
+      <p class="sub">All calculations stay inside your browser. Compare R2 Standard + standalone Cache Reserve across 2027 timelines.</p>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="cohort">Account Billing Cohort</label>
+          <select id="cohort">
+            <option value="existing_payg">Existing PAYG (old rate thru Mar 15, 2027)</option>
+            <option value="new_payg">New / Resubscribing PAYG (new rate Jan 1, 2027)</option>
+            <option value="contract">Enterprise / Contract (unchanged until renewal)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="storageGb">R2 Standard Storage (GB)</label>
+          <input id="storageGb" type="number" min="0" step="10" value="2000">
+          <span class="hint">First 10 GB/mo free tier applied automatically.</span>
+        </div>
+        <div class="field">
+          <label for="egressGb">Monthly Public Egress (GB)</label>
+          <input id="egressGb" type="number" min="0" step="50" value="3000">
+          <span class="hint">R2 egress is $0; drives competitor break-even.</span>
+        </div>
+        <div class="field">
+          <label for="classAM">R2 Class A Ops (Millions/mo)</label>
+          <input id="classAM" type="number" min="0" step="0.1" value="1.0">
+          <span class="hint">$4.50/M unchanged (1M free/mo).</span>
+        </div>
+        <div class="field">
+          <label for="classBM">R2 Class B Ops (Millions/mo)</label>
+          <input id="classBM" type="number" min="0" step="0.5" value="10.0">
+          <span class="hint">$0.36/M unchanged (10M free/mo).</span>
+        </div>
+        <div class="field">
+          <label for="cacheReserveGb">Standalone Cache Reserve (GB)</label>
+          <input id="cacheReserveGb" type="number" min="0" step="10" value="500">
+          <span class="hint">Same $0.015 → $0.0185 schedule; Smart Shield Adv unaffected.</span>
+        </div>
+        <div class="field">
+          <label for="cacheReadsM">Cache Reserve Reads (Millions/mo)</label>
+          <input id="cacheReadsM" type="number" min="0" step="0.5" value="5.0">
+          <span class="hint">$0.36/M unchanged.</span>
+        </div>
+        <div class="field">
+          <label for="cacheWritesM">Cache Reserve Writes (Millions/mo)</label>
+          <input id="cacheWritesM" type="number" min="0" step="0.1" value="0.5">
+          <span class="hint">$4.50/M unchanged.</span>
+        </div>
+      </div>
+
+      <div id="cohortBanner" class="banner safe"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi warn">
+          <div class="k-label">New Monthly Total (R2 + CR)</div>
+          <div class="k-val" id="kpiMonthlyNew">$0.00/mo</div>
+          <div class="k-sub" id="kpiMonthlyDelta">Monthly delta</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">2027 Blended Calendar Spend</div>
+          <div class="k-val" id="kpi2027Total">$0.00</div>
+          <div class="k-sub" id="kpi2027Sub">Cohort impact</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Egress-to-Storage Ratio</div>
+          <div class="k-val" id="kpiRatio">0.00x</div>
+          <div class="k-sub" id="kpiRatioSub">Egress leverage</div>
+        </div>
+        <div class="kpi good">
+          <div class="k-label">Lowest-Cost Option (R2 vs Alts)</div>
+          <div class="k-val" id="kpiBest">$0.00/mo</div>
+          <div class="k-sub" id="kpiBestSub">Based on editable rates</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="comparison">
+      <h2>2. Editable Competitor Comparison &amp; Exact Egress Break-Even</h2>
+      <p class="sub">Competitor storage and egress rates vary by region, tier, and contract — edit any value directly below rather than relying on fixed third-party numbers.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Editable Storage ($/GB-mo)</th>
+              <th>Editable Egress ($/GB)</th>
+              <th>Monthly</th>
+              <th>Annual</th>
+              <th>Egress Break-Even vs R2</th>
+            </tr>
+          </thead>
+          <tbody id="providerTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row no-print">
+        <button type="button" id="resetRatesBtn">Reset Reference Rates</button>
+        <button type="button" class="primary" id="exportMdBtn">Download Markdown Summary (Free)</button>
+        <button type="button" id="printBtn">Print / Save 1-Page PDF</button>
+      </div>
+    </section>
+
+    <section class="panel" id="csv-parser">
+      <h2>3. Offline Multi-Bucket Usage CSV Parser (Zero Upload)</h2>
+      <p class="sub">Drop a local CSV (columns: <code>bucket,storage_gb,egress_gb,class_a_million,class_b_million,notes</code>) or paste rows below. Free mode previews up to 5 buckets; Pro unlocks unlimited batch analysis &amp; CSV/ICS exports.</p>
+
+      <div class="grid-2 no-print">
+        <div class="field">
+          <label for="csvFileInput">Upload Local Usage CSV (stays in browser)</label>
+          <input id="csvFileInput" type="file" accept=".csv,text/csv">
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" id="loadSampleCsvBtn">Load Sample Multi-Bucket CSV</button>
+            <button type="button" class="primary" id="parseCsvBtn">Parse Pasted CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field no-print" style="margin-top:12px;">
+        <label for="csvPaste">Or Paste CSV Rows</label>
+        <textarea id="csvPaste" placeholder="bucket,storage_gb,egress_gb,class_a_million,class_b_million,notes"></textarea>
+      </div>
+
+      <div id="csvSummary" class="banner" style="margin-top:14px;"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bucket</th>
+              <th>Storage</th>
+              <th>Egress (Ratio)</th>
+              <th>R2 Old → New / mo</th>
+              <th>Best Editable Alt / mo</th>
+              <th>Routing Signal</th>
+            </tr>
+          </thead>
+          <tbody id="csvTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel pro-box" id="pro-section">
+      <h2>4. Unlimited Batch Bucket Audit &amp; Exports <span class="pro-badge">PRO · $15 ONE-TIME</span></h2>
+      <p class="sub">Audit unlimited buckets offline, export a full Multi-Bucket Decision CSV Matrix, Executive Markdown Cost Memo, and 2027 Jan 1 / Mar 15 Cutoff Calendar (<code>.ics</code>).</p>
+
+      <div id="proUnlockArea" class="no-print">
+        <div class="btn-row">
+          <a id="buyProBtn" class="btn primary" href="#pro-section">Get Offline Pro ZIP ($15 one-time)</a>
+        </div>
+        <div class="unlock-row">
+          <input id="proCodeInput" type="text" placeholder="Enter unlock code (R2BE-PRO-XXXX)">
+          <button type="button" id="unlockProBtn">Unlock Pro Locally</button>
+        </div>
+        <div id="proUnlockMsg" style="font-size:0.84rem;color:var(--muted);margin-top:8px;"></div>
+      </div>
+
+      <div id="proExportsArea" style="display:none;margin-top:14px;">
+        <div class="btn-row no-print">
+          <button type="button" class="primary" id="exportProCsvBtn">Download Multi-Bucket Matrix (.csv)</button>
+          <button type="button" id="exportProMdBtn">Download Full Executive Memo (.md)</button>
+          <button type="button" id="exportProIcsBtn">Download 2027 Cutoff Reminders (.ics)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="faq">
+      <h2>Verified Official Sources &amp; FAQ</h2>
+      <div class="faq-item">
+        <h3>Where do the R2 and Cache Reserve pricing dates come from?</h3>
+        <p>Directly from Cloudflare's official changelogs: <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/" target="_blank" rel="noopener noreferrer">R2 Pricing Update (Dec 8, 2026)</a> and <a href="https://developers.cloudflare.com/changelog/post/2026-12-16-cache-reserve-storage-pricing/" target="_blank" rel="noopener noreferrer">Cache Reserve Storage Pricing (Dec 16, 2026)</a>. New/resubscribing PAYG accounts start at $0.0185/GB-mo on Jan 1, 2027; existing PAYG accounts keep $0.015/GB-mo until Mar 15, 2027; contract customers keep contracted rates until renewal.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why use R2BreakEven when free online calculators already exist?</h3>
+        <p>Hosted tools like Cloudflare's R2 calculator, wati.dev, and Cost Nimbus are great for single-bucket checks. R2BreakEven focuses on 100% offline multi-bucket CSV auditing (no billing data uploaded), Jan 1 vs Mar 15 blended 2027 impact, standalone Cache Reserve modeling, and inline-editable competitor rates.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      R2BreakEven is an independent, 100% offline cost-modeling tool. Not affiliated with Cloudflare, Inc. Verify final invoices in your provider dashboard.
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
